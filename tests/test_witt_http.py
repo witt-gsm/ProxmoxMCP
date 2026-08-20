@@ -58,8 +58,8 @@ def _tool_names(server):
 def test_read_tools_registered():
     """Alle lesenden Werkzeuge + Health-Check sind vorhanden."""
     names = _tool_names(_build_server())
-    for expected in ("get_nodes", "get_node_status", "get_vms", "get_storage",
-                     "get_cluster_status", "proxmox_health_check"):
+    for expected in ("get_nodes", "get_node_status", "get_vms", "get_containers",
+                     "get_storage", "get_cluster_status", "proxmox_health_check"):
         assert expected in names
 
 

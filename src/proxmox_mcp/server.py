@@ -38,6 +38,7 @@ from .tools.node import NodeTools
 from .tools.vm import VMTools
 from .tools.storage import StorageTools
 from .tools.cluster import ClusterTools
+from .tools.container import ContainerTools
 from .tools.definitions import (
     GET_NODES_DESC,
     GET_NODE_STATUS_DESC,
@@ -45,6 +46,7 @@ from .tools.definitions import (
     EXECUTE_VM_COMMAND_DESC,
     GET_STORAGE_DESC,
     GET_CLUSTER_STATUS_DESC,
+    GET_CONTAINERS_DESC,
 )
 
 # Version fuer den /health-Endpoint (beim Container-Build gesetzt, sonst "unbekannt").
@@ -77,6 +79,7 @@ class ProxmoxMCPServer:
         self.vm_tools = VMTools(self.proxmox)
         self.storage_tools = StorageTools(self.proxmox)
         self.cluster_tools = ClusterTools(self.proxmox)
+        self.container_tools = ContainerTools(self.proxmox)
 
         # Initialize MCP server
         self.mcp = FastMCP("ProxmoxMCP")
@@ -114,6 +117,12 @@ class ProxmoxMCPServer:
         @observed("get_vms")
         def get_vms():
             return self.vm_tools.get_vms()
+
+        # --- Container-Werkzeuge (lesend) ---
+        @self.mcp.tool(description=GET_CONTAINERS_DESC, annotations=read_only_hints("Container auflisten"))
+        @observed("get_containers")
+        def get_containers():
+            return self.container_tools.get_containers()
 
         # --- Storage-Werkzeuge (lesend) ---
         @self.mcp.tool(description=GET_STORAGE_DESC, annotations=read_only_hints("Storage auflisten"))
