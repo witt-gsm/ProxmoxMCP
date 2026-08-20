@@ -139,18 +139,18 @@ class ProxmoxFormatters:
             Formatted command output string
         """
         result = [
-            f"{ProxmoxTheme.ACTIONS['command']} Console Command Result",
-            f"  • Status: {'SUCCESS' if success else 'FAILED'}",
-            f"  • Command: {command}",
+            f"{ProxmoxTheme.ACTIONS['command']} Ergebnis Konsolenbefehl",
+            f"  • Status: {'ERFOLG' if success else 'FEHLGESCHLAGEN'}",
+            f"  • Befehl: {command}",
             "",
-            "Output:",
+            "Ausgabe:",
             output.strip()
         ]
-        
+
         if error:
             result.extend([
                 "",
-                "Error:",
+                "Fehler:",
                 error.strip()
             ])
             

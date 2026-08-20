@@ -94,13 +94,15 @@ class ProxmoxTool:
             RuntimeError: For unexpected errors or API failures
         """
         error_msg = str(error)
-        self.logger.error(f"Failed to {operation}: {error_msg}")
+        # operation ist ein kurzer deutscher Vorgangsname vom aufrufenden Werkzeug
+        # (z. B. "VMs abrufen"). Die Ausgaben sind bewusst auf Deutsch.
+        self.logger.error(f"{operation} fehlgeschlagen: {error_msg}")
 
         if "not found" in error_msg.lower():
-            raise ValueError(f"Resource not found: {error_msg}")
+            raise ValueError(f"Ressource nicht gefunden: {error_msg}")
         if "permission denied" in error_msg.lower():
-            raise ValueError(f"Permission denied: {error_msg}")
+            raise ValueError(f"Zugriff verweigert: {error_msg}")
         if "invalid" in error_msg.lower():
-            raise ValueError(f"Invalid input: {error_msg}")
-        
-        raise RuntimeError(f"Failed to {operation}: {error_msg}")
+            raise ValueError(f"Ungueltige Eingabe: {error_msg}")
+
+        raise RuntimeError(f"{operation} fehlgeschlagen: {error_msg}")
