@@ -1,0 +1,59 @@
+# WITT Proxmox-MCP-Server. Betriebsmuster analog zum Schwester-Server proalpha-mcp.
+#
+# Secrets (PROXMOX_TOKEN_VALUE, MCP_SHARED_SECRET) liegen ausserhalb des Repos in
+# /etc/witt-mcp/proxmox.env und werden per env_file eingelesen - nie ins Image.
+#
+# Die geheimnisfreie Konfiguration (Host, Port, Benutzer, Token-Name) liegt in
+# /etc/witt-mcp/proxmox-config.json und wird read-only in den Container gemountet.
+#
+# network_mode: host, damit der Dienst - wie der proalpha-Server - direkt auf
+# 127.0.0.1:8001 des Hosts bindet und vom Hybrid Connection Manager (auf vsa-p)
+# erreichbar ist. Schutz erfolgt ueber den Shared-Secret-Header (x-mcp-key), nicht
+# ueber die Bindung.
+
+services:
+  proxmox-mcp:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-unbekannt}
+    image: witt-mcp/proxmox:local
+    container_name: witt-proxmox-mcp
+    restart: unless-stopped
+    network_mode: host
+
+    # --- Haertung (analog proalpha-mcp) ---
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+    env_file:
+      - /etc/witt-mcp/proxmox.env
+    environment:
+      # Bindung auf alle Schnittstellen, damit der Hybrid Connection Manager den Dienst
+      # erreicht. Der Zugriff ist durch den Shared-Secret-Header (x-mcp-key) geschuetzt.
+      MCP_HTTP_HOST: "0.0.0.0"
+      MCP_HTTP_PORT: "8001"
+      # Pfad zur geheimnisfreien Konfiguration (read-only gemountet, siehe volumes).
+      PROXMOX_MCP_CONFIG: /etc/proxmox-mcp/config.json
+      AUDIT_LOG_PATH: /data/audit.log
+      HOME: /tmp
+      # execute_vm_command bleibt standardmaessig AUS. Zum Aktivieren hier
+      # (oder in der env-Datei) PROXMOX_ENABLE_VM_EXEC: "true" setzen.
+    volumes:
+      # Geheimnisfreie Konfiguration read-only vom Host.
+      - /etc/witt-mcp/proxmox-config.json:/etc/proxmox-mcp/config.json:ro
+      # Auditprotokoll persistent halten (ueberlebt Rebuilds); beschreibbar trotz read_only.
+      - proxmox-mcp-logs:/data
+
+volumes:
+  proxmox-mcp-logs:

@@ -1,4 +1,5 @@
 {
+    "_hinweis_witt": "GEHEIMNISFREI halten. Der token_value (Geheimnis) wird NICHT hier gesetzt, sondern per Umgebungsvariable PROXMOX_TOKEN_VALUE (siehe proxmox.env.example). Im Container wird diese Datei read-only nach /etc/proxmox-mcp/config.json gemountet.",
     "proxmox": {
         "host": "your-proxmox-host-ip",
         "port": 8006,
@@ -6,13 +7,13 @@
         "service": "PVE"
     },
     "auth": {
-        "user": "username@pve",
-        "token_name": "your-token-name",
-        "token_value": "your-token-value"
+        "user": "mcp-reader@pve",
+        "token_name": "mcp",
+        "token_value": ""
     },
     "logging": {
-        "level": "DEBUG",
+        "level": "INFO",
         "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        "file": "proxmox_mcp.log"
+        "file": null
     }
 }

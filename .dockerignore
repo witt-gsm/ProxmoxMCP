@@ -1,0 +1,12 @@
+# Nicht ins Image kopieren (schlankes Image, keine Secrets/History).
+.git
+.venv
+venv
+__pycache__
+*.pyc
+tests
+Graphics
+*.md
+proxmox-config/config.json
+audit.log
+proxmox_mcp.log

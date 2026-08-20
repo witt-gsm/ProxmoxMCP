@@ -109,7 +109,7 @@ class VMTools(ProxmoxTool):
                         })
             return self._format_response(result, "vms")
         except Exception as e:
-            self._handle_error("get VMs", e)
+            self._handle_error("VMs abrufen", e)
 
     async def execute_command(self, node: str, vmid: str, command: str) -> List[Content]:
         """Execute a command in a VM via QEMU guest agent.
@@ -149,4 +149,4 @@ class VMTools(ProxmoxTool):
             )
             return [Content(type="text", text=formatted)]
         except Exception as e:
-            self._handle_error(f"execute command on VM {vmid}", e)
+            self._handle_error(f"Befehl auf VM {vmid} ausfuehren", e)

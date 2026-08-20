@@ -87,17 +87,17 @@ class ProxmoxManager:
                         - SSL certificate validation errors
         """
         try:
-            self.logger.info(f"Connecting to Proxmox host: {self.config['host']}")
+            self.logger.info(f"Verbinde mit Proxmox-Host: {self.config['host']}")
             api = ProxmoxAPI(**self.config)
-            
+
             # Test connection
             api.version.get()
-            self.logger.info("Successfully connected to Proxmox API")
-            
+            self.logger.info("Verbindung zur Proxmox-API erfolgreich hergestellt")
+
             return api
         except Exception as e:
-            self.logger.error(f"Failed to connect to Proxmox: {e}")
-            raise RuntimeError(f"Failed to connect to Proxmox: {e}")
+            self.logger.error(f"Verbindung zu Proxmox fehlgeschlagen: {e}")
+            raise RuntimeError(f"Verbindung zu Proxmox fehlgeschlagen: {e}")
 
     def get_api(self) -> ProxmoxAPI:
         """Get the initialized Proxmox API instance.
