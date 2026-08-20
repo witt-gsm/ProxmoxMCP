@@ -59,3 +59,6 @@ coverage.xml
 
 # Local configuration
 config/config.json
+
+# WITT: echte Konfiguration nie committen (nur config.example.json)
+proxmox-config/config.json

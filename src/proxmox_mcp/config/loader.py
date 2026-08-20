@@ -67,6 +67,23 @@ def load_config(config_path: Optional[str] = None) -> Config:
             config_data = json.load(f)
             if not config_data.get('proxmox', {}).get('host'):
                 raise ValueError("Proxmox host cannot be empty")
+
+            # --- WITT-Anpassung: Geheimnisse aus der Umgebung uebernehmen ---
+            # Der API-Token-WERT ist ein Geheimnis und gehoert nicht in eine Datei im
+            # Repository. Ist die Umgebungsvariable PROXMOX_TOKEN_VALUE gesetzt, hat sie
+            # Vorrang vor dem Wert in der JSON-Datei. So bleibt die config.json geheimnisfrei
+            # und die eigentlichen Secrets liegen (wie bei proalpha-mcp) in einer .env-Datei
+            # ausserhalb des Repos. Optional koennen auch Benutzer/Token-Name per Env kommen.
+            _env_overrides = {
+                "token_value": os.getenv("PROXMOX_TOKEN_VALUE"),
+                "token_name": os.getenv("PROXMOX_TOKEN_NAME"),
+                "user": os.getenv("PROXMOX_USER"),
+            }
+            auth = config_data.setdefault("auth", {})
+            for key, value in _env_overrides.items():
+                if value:
+                    auth[key] = value
+
             return Config(**config_data)
     except json.JSONDecodeError as e:
         raise ValueError(f"Invalid JSON in config file: {e}")

@@ -1,0 +1,12 @@
+# Laufzeit-Abhaengigkeiten des Proxmox-MCP-Servers (WITT).
+# Erzeugt 2026-08 im Zuge der Umstellung auf HTTP-Transport + Betriebshaertung.
+#
+# Hinweis: Der urspruengliche Upstream nutzte das Modul `mcp.server.fastmcp`. Dieses
+# gibt es im offiziellen SDK (mcp) 2.x nicht mehr. Wir nutzen daher - wie der
+# Schwester-Server proalpha-mcp - das eigenstaendige Paket `fastmcp`.
+
+fastmcp>=3.4.0,<4.0.0
+proxmoxer>=2.3.0,<3.0.0
+requests>=2.31.0,<3.0.0
+pydantic>=2.0.0,<3.0.0
+uvicorn>=0.27,<1.0.0
